@@ -1,0 +1,33 @@
+name: T3 - System smoke tests
+on:
+  push:
+    paths:
+      - '.github/workflows/t3-system.yml'
+  workflow_dispatch:
+jobs:
+  system:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure isolated test environment
+        run: |
+          cp .env.example .env
+          sed -i 's/<INSERT_REDIS_PASSWORD>/testredis123/g; s/<INSERT_POSTGRES_PASSWORD>/testpostgres123/g; s/<INSERT_RANDOM_STRING>/t3-local-ci-only-secret-123456789/g' .env
+      - name: Build and start Ghostfolio from fork
+        run: docker compose -f docker/docker-compose.build.yml up -d --build --wait --wait-timeout 300
+      - name: Verify running system
+        run: |
+          curl --fail --show-error --silent http://localhost:3333/api/v1/health
+          echo
+          curl --fail --show-error --silent http://localhost:3333/ -o /tmp/ghostfolio.html
+          test -s /tmp/ghostfolio.html
+          status=$(curl --silent -o /tmp/report.json -w '%{http_code}' http://localhost:3333/api/v1/portfolio/report)
+          echo "Unauthenticated portfolio report HTTP status: $status"
+          test "$status" = 401
+      - name: Container logs
+        if: always()
+        run: docker compose -f docker/docker-compose.build.yml logs --tail=100
+      - name: Cleanup
+        if: always()
+        run: docker compose -f docker/docker-compose.build.yml down -v
