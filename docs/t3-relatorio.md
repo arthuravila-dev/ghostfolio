@@ -1,7 +1,7 @@
 # Trabalho 3 — Verificação e Validação de Software
 
 PUCRS — Engenharia de Software — 01/12/2026  
-Integrante informado: Arthur Portal de Ávila
+Integrantes: Arthur Portal de Ávila e Kauã da Silva Constante
 
 ## 1. Introdução
 Ghostfolio é uma aplicação de gestão de patrimônio que acompanha ações, ETFs e criptomoedas, calcula desempenho e avalia riscos. O código original está em https://github.com/ghostfolio/ghostfolio e a versão analisada declara 3.101.0 no package.json. A arquitetura utiliza TypeScript, Angular, NestJS, Nx, Prisma, PostgreSQL e Redis. Os testes usam Jest 30, ts-jest e infraestrutura Nx; a configuração da API fixa UTC para reduzir variações de datas.
