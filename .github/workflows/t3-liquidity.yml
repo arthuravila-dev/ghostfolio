@@ -1,0 +1,19 @@
+name: T3 - Liquidity tests
+on:
+  push:
+    paths:
+      - 'apps/api/src/app/portfolio/t3-liquidity.spec.ts'
+      - '.github/workflows/t3-liquidity.yml'
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    env:
+      NX_DAEMON: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run test:api -- --runInBand --testPathPatterns=t3-liquidity
