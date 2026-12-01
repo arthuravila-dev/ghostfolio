@@ -41,7 +41,7 @@ Os testes unitários exercitam BuyingPower.evaluate; os de integração combinam
 Arquivos: apps/api/src/app/portfolio/t3-liquidity.spec.ts e apps/api/src/app/portfolio/t3-liquidity-report.spec.ts.
 
 ## 5. Resultados
-14 casos automatizados foram publicados. O workflow foi configurado, mas não foi possível confirmar sua execução ou obter logs pela integração disponível. Portanto todos os resultados observados estão pendentes; os valores da tabela são expectativas, não evidências de aprovação. Não há defeitos confirmados. A execução completa e a demonstração em vídeo ainda são necessárias.
+14 casos automatizados foram publicados. A captura do GitHub Actions fornecida pelo integrante mostra sucesso nos workflows T3 - Liquidity tests #1 (1m52s) e #2 (1m59s), este último associado ao commit 0d06232. Os logs individuais não foram obtidos pela integração, portanto não se afirma a contagem efetiva de testes aprovados. O workflow original Extract locales apresentou falhas, cuja causa não foi investigada. Os testes de sistema completos permanecem não executados. Evidência: https://github.com/arthuravila-dev/ghostfolio/actions.
 
 Vídeo YouTube: pendente de publicação.
 
