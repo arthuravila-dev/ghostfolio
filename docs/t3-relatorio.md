@@ -36,12 +36,20 @@ Técnicas: particionamento de equivalência (negativo, zero, positivo insuficien
 | J04 | Jornada backend | modo restrito | regras nulas, contadores zero |
 | J05 | Jornada backend | regra desativada | sem avaliação; 2 ativas |
 
-Os testes unitários exercitam BuyingPower.evaluate; os de integração combinam RulesService, configurações e BuyingPower. Os testes de jornada combinam PortfolioController, PortfolioService e RulesService reais, com dados e tradução simulados. Não são testes de sistema completos, pois não atravessam HTTP, autenticação e banco reais. Para completar esse nível, iniciar a aplicação, criar usuário e conta USD, configurar limite 1000 e repetir a consulta X-Ray com saldos 999, 1000 e 1001, verificando a interface e a resposta GET /api/portfolio/report; repetir com modo restrito. Esses cenários de sistema permanecem planejados, não executados.
+Os testes unitários exercitam BuyingPower.evaluate; os de integração combinam RulesService, configurações e BuyingPower. Os testes de jornada combinam PortfolioController, PortfolioService e RulesService reais, com dados e tradução simulados. Não são testes de sistema completos, pois não atravessam HTTP, autenticação e banco reais. Para completar esse nível, iniciar a aplicação, criar usuário e conta USD, configurar limite 1000 e repetir a consulta X-Ray com saldos 999, 1000 e 1001, verificando a interface e a resposta GET /api/portfolio/report; repetir com modo restrito. Esses cenários autenticados específicos permanecem planejados, não executados. Em complemento, foram executados testes básicos de sistema em ambiente real Docker, com frontend, backend, PostgreSQL e Redis, pelo workflow `.github/workflows/t3-system.yml`.
+
+| ID | Teste de sistema básico | Critério de aprovação |
+|---|---|---|
+| S01 | Inicialização do ambiente e endpoint /api/v1/health | Serviços saudáveis e resposta HTTP bem-sucedida |
+| S02 | Acesso à página inicial via HTTP | Resposta bem-sucedida e conteúdo não vazio |
+| S03 | Consulta não autenticada a /api/v1/portfolio/report | HTTP 401 |
+
+A execução conjunta desses critérios foi aprovada no GitHub Actions.
 
 Arquivos: apps/api/src/app/portfolio/t3-liquidity.spec.ts e apps/api/src/app/portfolio/t3-liquidity-report.spec.ts.
 
 ## 5. Resultados
-14 casos automatizados foram publicados. A captura do GitHub Actions fornecida pelo integrante mostra sucesso nos workflows T3 - Liquidity tests #1 (1m52s) e #2 (1m59s), este último associado ao commit 0d06232. Os logs individuais não foram obtidos pela integração, portanto não se afirma a contagem efetiva de testes aprovados. O workflow original Extract locales apresentou falhas, cuja causa não foi investigada. Os testes de sistema completos permanecem não executados. Evidência: https://github.com/arthuravila-dev/ghostfolio/actions.
+14 casos automatizados foram publicados. A captura do GitHub Actions fornecida pelo integrante mostra sucesso nos workflows T3 - Liquidity tests #1 (1m52s) e #2 (1m59s), este último associado ao commit 0d06232. Os logs individuais não foram obtidos pela integração, portanto não se afirma a contagem efetiva de testes aprovados. O workflow original Extract locales apresentou falhas, cuja causa não foi investigada. O workflow T3 - System smoke tests #1, commit 9eee8ff7b63158835a93888ac9107c2be9163e29, apresentou sucesso em 4m51s, conforme captura do GitHub Actions fornecida pelo integrante. Isso evidencia a aprovação conjunta dos testes básicos S01–S03 em ambiente completo. Não demonstra a execução da jornada autenticada de liquidez pela interface; os logs detalhados não foram inspecionados. Evidência: https://github.com/arthuravila-dev/ghostfolio/actions.
 
 Vídeo YouTube: pendente de publicação.
 
