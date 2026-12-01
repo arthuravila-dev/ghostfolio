@@ -2,7 +2,7 @@ name: T3 - Liquidity tests
 on:
   push:
     paths:
-      - 'apps/api/src/app/portfolio/t3-liquidity.spec.ts'
+      - 'apps/api/src/app/portfolio/t3-liquidity*.spec.ts'
       - '.github/workflows/t3-liquidity.yml'
   workflow_dispatch:
 jobs:
